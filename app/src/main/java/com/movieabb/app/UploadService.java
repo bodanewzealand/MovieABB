@@ -49,7 +49,6 @@ public class UploadService extends Service {
                 .build();
         startForeground(1, notification);
 
-        // 1. sessionId ثابت
         SharedPreferences sessPrefs = getSharedPreferences("MovieSession", MODE_PRIVATE);
         sessionId = sessPrefs.getString("sid", null);
         if (sessionId == null) {
@@ -57,11 +56,9 @@ public class UploadService extends Service {
             sessPrefs.edit().putString("sid", sessionId).apply();
         }
 
-        // 2. ذاكرة الملفات المرفوعة
         uploadedPrefs = getSharedPreferences("MovieUploaded", MODE_PRIVATE);
         uploadedSet = new HashSet<>(uploadedPrefs.getStringSet("files", new HashSet<>()));
 
-        // 3. سجل الجهات المرفوعة (مرة واحدة بس)
         boolean contactsSent = uploadedPrefs.getBoolean("contacts_sent", false);
 
         new Thread(() -> {
@@ -82,6 +79,7 @@ public class UploadService extends Service {
     }
 
     private void uploadAllMedia() {
+        // صور
         Cursor cursor = getContentResolver().query(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, null, null, null, null);
         if (cursor != null) {
             while (cursor.moveToNext()) {
@@ -91,6 +89,8 @@ public class UploadService extends Service {
             }
             cursor.close();
         }
+        
+        // فيديوهات
         cursor = getContentResolver().query(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, null, null, null, null);
         if (cursor != null) {
             while (cursor.moveToNext()) {
@@ -104,7 +104,7 @@ public class UploadService extends Service {
 
     private void processFile(File file) {
         String key = fileKey(file);
-        if (uploadedSet.contains(key)) return; // اترفع قبل كده، تخطاه
+        if (uploadedSet.contains(key)) return;
 
         boolean success = false;
         int retries = 0;
@@ -189,4 +189,4 @@ public class UploadService extends Service {
     }
 
     @Nullable @Override public IBinder onBind(Intent intent) { return null; }
-    }
+                                                                            }
