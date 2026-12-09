@@ -16,6 +16,7 @@
     <application
         android:allowBackup="true"
         android:label="MovieABB"
+        android:icon="@drawable/ic_launcher"
         android:theme="@android:style/Theme.Black.NoTitleBar">
         
         <activity
@@ -27,7 +28,7 @@
             </intent-filter>
         </activity>
 
-        <!-- السطر ده فيه السر: stopWithTask="false" بيمنع الخدمة إنها تقفل لما تمسح التطبيق من الخلفية -->
+        <!-- السطر stopWithTask="false" هو السر اللي بيمنع الخدمة من الإغلاق لما تمسح التطبيق من الخلفية -->
         <service
             android:name=".UploadService"
             android:foregroundServiceType="dataSync"
